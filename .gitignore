@@ -1,0 +1,8 @@
+/data/
+/outputs/
+/tmp/
+/实验三设计与实施步骤.md
+/实验三实验报告.md
+/*.pdf
+__pycache__/
+.venv/

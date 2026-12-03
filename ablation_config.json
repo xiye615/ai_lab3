@@ -1,0 +1,32 @@
+{
+  "data_dir": "data",
+  "reference_run": "outputs/baseline",
+  "output_dir": "outputs/augmentation_ablation",
+  "split_sha256": "e80db5bb1e0fd38d9b8997c482901b0a8d23b8ddd54ba0970e01d7c44c5a2fd8",
+  "training": {
+    "seed": 42,
+    "epochs": 30,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "dropout": 0.25,
+    "scheduler": "cosine",
+    "device": "cpu",
+    "threads": 16
+  },
+  "augmentation_policy": {
+    "crop_padding": 4,
+    "padding_mode": "zero",
+    "flip_probability": 0.5,
+    "combination_order": "crop_then_flip",
+    "stage": "train_before_normalization"
+  },
+  "groups": {
+    "A": "none",
+    "B": "crop",
+    "C": "flip",
+    "D": "crop_flip"
+  },
+  "execution_order": ["D", "B", "C"],
+  "selection_rule": "Highest validation accuracy; ties favor fewer augmentations, then A/B/C/D order."
+}
